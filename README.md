@@ -1,7 +1,7 @@
 # wup-linux
 
 Linux 6.12 for the Wii U GamePad (WUP-010: ARM926EJ-S, MMU, 4 MiB of RAM), started from the Homebrew Menu as an app.
-**Status: compiles; never run on a pad.** Console only (UART1 on the battery-cover header, 115200 8N1).
+**Status: source updated for the public libwup API; still untested on real hardware.** Console only (UART1 on the battery-cover header, 115200 8N1).
 
 | Folder | What |
 |---|---|
@@ -17,6 +17,21 @@ cd ../libwup && python3 tools/wupbuild.py ../wup-linux/app
 ```
 
 In the Homebrew Menu: **Linux**, A. The pad's kernel and the menu are gone once it starts: power-cycle to come back.
+
+## Homebrew compatibility
+
+The launcher uses only the public `libwup` API for device shutdown/preparation
+(`wup_mic_close`, `wup_audio_close`, `wup_rumble`, and `wup_backlight`). It does
+not include or call the newer private `WUPK` interface. Build it against the
+oldest SDK you intend to support, then test the resulting `.wup` on each
+Homebrew Menu loader version.
+
+The `.wup` container and app-image headers are loader formats, not just app
+metadata. A source build against the v1.0.4 SDK is the compatibility baseline
+provided here; compatibility with every v1.x.x and v2.x.x loader cannot be
+guaranteed from the SDK source alone. Keep separate build artifacts if a
+loader release requires a different image format. This Linux payload has not
+been validated on hardware; use UART output and a recoverable power-cycle.
 
 ## Memory (4 MiB, 0 to 0x400000)
 

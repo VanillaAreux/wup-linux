@@ -12,7 +12,6 @@
  * Output: the UART on the battery-cover header, 115200 8N1, from the first moment (earlycon). */
 #include "wup.h"
 #include "armcpu.h"
-#include "wupk.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -91,11 +90,11 @@ int main(void) {
     wup_sleep(100);
 
     /* 1. */
-    WUPK->mic_close();
-    WUPK->audio_stop();                         /* (the ring played silence from here on) */
-    WUPK->rumble(0);
+    wup_mic_close();
+    wup_audio_close();                         /* (the ring played silence from here on) */
+    wup_rumble(0);
     AUDIO_CTL = (AUDIO_CTL & ~4u) | 1u;         /* the codec's input muted, as the pad's kernel does while it sets up */
-    WUPK->backlight(0);
+    wup_backlight(0);
 
     /* 2. from here nothing of the pad's kernel runs */
     __asm__ volatile("mrs r0, cpsr\n orr r0, r0, #0xc0\n msr cpsr_c, r0" ::: "r0", "memory");
