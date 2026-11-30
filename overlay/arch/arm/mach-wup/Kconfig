@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0
+config ARCH_WUP
+	bool "Nintendo Wii U GamePad (WUP-010)"
+	depends on ARCH_MULTI_V5
+	depends on CPU_LITTLE_ENDIAN
+	select CPU_ARM926T
+	select WUP_IRQ
+	select WUP_TIMER
+	help
+	  The Wii U GamePad's SoC: an ARM926EJ-S with 4 MiB of RAM.
